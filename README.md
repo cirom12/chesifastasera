@@ -1,5 +1,6 @@
 # Che si fa stasera?
-## Un progetto di Maggio Ciro
+Un progetto di **Maggio Ciro**
+
 
 API REST per gli eventi estivi del Gargano e dintorni (sagre, concerti, sport, cultura, feste e gite).
 Progetto backend realizzato con Spring Boot, PostgreSQL e Docker.
@@ -35,6 +36,17 @@ Il sito è servito dall'applicazione stessa su `http://localhost:8080` e usa l'A
 | POST | `/api/events` | Crea un evento |
 | PUT | `/api/events/{id}` | Sostituisce un evento |
 | DELETE | `/api/events/{id}` | Elimina un evento |
+
+## Autenticazione
+La lettura (`GET`) è pubblica. Creare, modificare ed eliminare eventi (`POST`, `PUT`, `DELETE`) richiede l'autenticazione **HTTP Basic** con l'utente amministratore.
+
+Le credenziali non sono nel codice ma nelle variabili d'ambiente `ADMIN_USER` (predefinita: `admin`) e `ADMIN_PASSWORD` (obbligatoria: senza, l'applicazione non parte).
+Senza credenziali la risposta è `401 Unauthorized`.
+
+Nella collezione Postman l'utente è nella variabile `adminUser`
+La password va definita in un *Environment* di Postman con una variabile `adminPassword` (non è inclusa nel file esportato).
+
+> **Limite noto:** HTTP Basic invia le credenziali codificate (Base64), non cifrate. Per un uso reale l'applicazione va esposta tramite HTTPS.
 
 ## Collezione postman
 Nel file `docs/postman/che-si-fa-stasera.postman_collection.json` trovi richieste pronte per tutti gli endpoint.
