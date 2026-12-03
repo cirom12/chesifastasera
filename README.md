@@ -38,6 +38,7 @@ Per fermare tutto: `docker compose down` (i dati restano nel volume). Per cancel
 Il sito è servito dall'applicazione stessa su `http://localhost:8080` e usa l'API. È scritto in HTML, CSS e JavaScript (moduli ES), senza librerie né build, e si trova in `src/main/resources/static`.
 
 Di default mostra gli eventi di oggi ("Eventi di stasera"); si può cambiare giorno, cercare per testo, filtrare per categoria, prezzo e città, e segnare i preferiti (salvati nel browser).
+La ricerca cerca in titolo, luogo, città e descrizione.
 
 ## Endpoint
 | Metodo | URL | Descrizione | Accesso |
@@ -80,6 +81,7 @@ Corpo di un `POST` o di un `PUT` (richiede l'autenticazione):
  "startDate": "2026-06-26",
  "endDate": "2026-06-28",
  "city": "Termoli",
+ "place": "Borgo Antico",
  "category": "FESTIVAL",
  "free": false,
  "ticketPrice": "A pagamento",
@@ -112,6 +114,7 @@ Tabella `events`, creata automaticamente all'avvio da Hibernate:
 | start_date | date | obbligatoria |
 | end_date | date | facoltativa |
 | city | varchar(255) | obbligatoria |
+| place | varchar(255) | facoltativo |
 | category | varchar(255) | obbligatoria, testo dell'enum |
 | free | boolean | obbligatorio |
 | ticket_price, time, ticket_url | varchar(255) | facoltativi |

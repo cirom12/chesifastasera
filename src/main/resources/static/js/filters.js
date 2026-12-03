@@ -9,7 +9,7 @@ export function normalize(text) {
 }
 
 function searchableText(event) {
-  return normalize([event.title, event.city, event.description].join(' '));
+  return normalize([event.title, event.place, event.city, event.description].join(' '));
 }
 
 export function filterEvents(events, filters, today) {

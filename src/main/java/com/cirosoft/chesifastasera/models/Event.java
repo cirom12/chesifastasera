@@ -39,6 +39,18 @@ public class Event {
 	@Column(nullable = false)
 	private String city;
 	
+	@Size(max = 255, message = "Il luogo non può superare i 255 caratteri")
+	private String place; //facoltativo: è il luogo preciso dell'evento
+	
+	public String getPlace() {
+		return place;
+	}
+
+	public void setPlace(String place) {
+		this.place = place;
+	}
+
+
 	@NotNull(message= "La categoria è obbligatoria")
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)

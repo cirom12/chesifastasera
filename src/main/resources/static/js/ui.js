@@ -58,7 +58,8 @@ export function renderMessage(container, { title, text, actionLabel, onAction, i
 function createEventCard(event, { isFavorite, onToggleFavorite }) {
   const ticketUrl = safeUrl(event.ticketUrl);
   const priceLabel = event.free ? TEXT.free : event.ticketPrice || TEXT.paid;
-  const meta = [formatDateRange(event), event.city, event.time].filter(Boolean).join(' · ');
+  const location = [event.place, event.city].filter(Boolean).join(', ');
+  const meta = [formatDateRange(event), location, event.time].filter(Boolean).join(' · ');
 
   return el('li', {}, [
     el('article', { class: 'event-card' }, [

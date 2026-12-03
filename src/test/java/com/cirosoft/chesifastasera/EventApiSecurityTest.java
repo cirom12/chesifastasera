@@ -41,6 +41,7 @@ class EventApiSecurityTest {
 				"title": "Sagra di prova",
 				"startDate": "2027-07-10",
 				"city": "Apricena",
+				"place": "Cava dell'Erba",
 				"category": "FESTIVAL",
 				"free": true
 			}
@@ -167,8 +168,8 @@ class EventApiSecurityTest {
 				.content(VALID_EVENT))
 				.andExpect(status().isCreated())
 				.andExpect(jsonPath("$.id").isNumber())
-				.andExpect(jsonPath("$.title").value("Sagra di prova"));
-	
+				.andExpect(jsonPath("$.title").value("Sagra di prova"))
+				.andExpect(jsonPath("$.place").value("Cava dell'Erba"));
 		assertEquals(1, eventRepository.count());
 	}
 	
@@ -185,6 +186,23 @@ class EventApiSecurityTest {
 	
 		assertEquals(0, eventRepository.count());
 	}
+	
+	@Test
+	void post_withTooLongPlace_returns400() throws Exception {
+		String body = """
+				{ "title": "Evento", "startDate": "2027-07-10", "city": "Apricena",
+				"place": "%s", "category": "FESTIVAL", "free": true }
+				""".formatted("x".repeat(256));
+
+		mockMvc.perform(post("/api/events")
+				.header(HttpHeaders.AUTHORIZATION, ADMIN_LOGIN)
+				.contentType(MediaType.APPLICATION_JSON)
+			 	.content(body))
+	 		 	.andExpect(status().isBadRequest())
+	 		 	.andExpect(jsonPath("$.details[0]").value("Il luogo non può superare i 255 caratteri"));
+
+		assertEquals(0, eventRepository.count());
+	 }
 	
 	@Test
 	void put_withAdminLogin_updatesEvent() throws Exception {

@@ -14,7 +14,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n \"title\": \"Borgo diVino in Tour 2026\",\r\n \"startDate\": \"2026-06-26\",\r\n \"endDate\": \"2026-06-28\",\r\n \"city\": \"Termoli\",\r\n \"category\": \"FESTIVAL\",\r\n \"free\": false,\r\n \"ticketPrice\": \"A pagamento\",\r\n \"time\": \"Dalle ore 18:00\",\r\n \"description\": \"Tre giorni dedicati al vino di qualità.\",\r\n \"contacts\": null,\r\n \"ticketUrl\": \"https://www.borgodivino.it\"\r\n}",
+          "raw": "{\r\n \"title\": \"Borgo diVino in Tour 2026\",\r\n \"startDate\": \"2026-06-26\",\r\n \"endDate\": \"2026-06-28\",\r\n \"city\": \"Termoli\",\r\n \"place\": \"Cava dell'Erba\",\r\n \"category\": \"FESTIVAL\",\r\n \"free\": false,\r\n \"ticketPrice\": \"A pagamento\",\r\n \"time\": \"Dalle ore 18:00\",\r\n \"description\": \"Tre giorni dedicati al vino di qualità.\",\r\n \"contacts\": null,\r\n \"ticketUrl\": \"https://www.borgodivino.it\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -154,7 +154,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n \"title\": \"Borgo diVino in Tour 2026\",\r\n \"startDate\": \"2026-06-26\",\r\n \"endDate\": \"2026-06-28\",\r\n \"city\": \"Termoli\",\r\n \"category\": \"FESTIVAL\",\r\n \"free\": false,\r\n \"ticketPrice\": \"Da 10 €\",\r\n \"time\": \"Dalle ore 18:00\",\r\n \"description\": \"Tre giorni nel Borgo Antico di Termoli dedicati al vino di qualità: degustazioni, produttori, cibo gourmet e musica.\",\r\n \"contacts\": \"Experience Lab - info sui canali social dell'evento\",\r\n \"ticketUrl\": \"https://www.borgodivino.it\"\r\n}",
+          "raw": "{\r\n \"title\": \"Borgo diVino in Tour 2026\",\r\n \"startDate\": \"2026-06-26\",\r\n \"endDate\": \"2026-06-28\",\r\n \"city\": \"Termoli\",\r\n \"place\":\"Cava dell'Erba\",\r\n \"category\": \"FESTIVAL\",\r\n \"free\": false,\r\n \"ticketPrice\": \"Da 10 €\",\r\n \"time\": \"Dalle ore 18:00\",\r\n \"description\": \"Tre giorni nel Borgo Antico di Termoli dedicati al vino di qualità: degustazioni, produttori, cibo gourmet e musica.\",\r\n \"contacts\": \"Experience Lab - info sui canali social dell'evento\",\r\n \"ticketUrl\": \"https://www.borgodivino.it\"\r\n}",
           "options": {
             "raw": {
               "language": "json"
